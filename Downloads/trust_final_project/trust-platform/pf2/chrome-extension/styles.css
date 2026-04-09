@@ -1,0 +1,103 @@
+/* Trust Integrity Extension Styles */
+
+/* ── Flagged review card highlight ─────────────────────────────────────────── */
+.trust-integrity-flagged {
+  position: relative;
+  border: 2px solid #f59e0b !important;
+  border-radius: 8px !important;
+  background: rgba(254, 243, 199, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+  margin-bottom: 8px !important;
+}
+
+.ti-abusive {
+  border-color: #ef4444 !important;
+  background: rgba(254, 226, 226, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.ti-fake {
+  border-color: #8b5cf6 !important;
+  background: rgba(237, 233, 254, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+.ti-copy {
+  border-color: #f97316 !important;
+  background: rgba(255, 237, 213, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+}
+
+/* ── Warning badge ──────────────────────────────────────────────────────────── */
+.trust-integrity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #92400e;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  z-index: 9999;
+  position: relative;
+}
+
+.ti-abusive .trust-integrity-badge {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.ti-fake .trust-integrity-badge {
+  background: #ede9fe;
+  border-color: #8b5cf6;
+  color: #5b21b6;
+}
+
+.ti-copy .trust-integrity-badge {
+  background: #ffedd5;
+  border-color: #f97316;
+  color: #9a3412;
+}
+
+.ti-icon { font-size: 14px; }
+.ti-text { flex: 1; }
+.ti-score {
+  background: rgba(0,0,0,0.08);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* ── Top notification banner ────────────────────────────────────────────────── */
+.ti-notification {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999999;
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.ti-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+}
+.ti-close:hover { background: rgba(255,255,255,0.3); }

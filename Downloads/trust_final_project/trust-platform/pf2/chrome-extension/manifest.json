@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Trust Integrity — Review Analyzer",
+  "version": "1.0.0",
+  "description": "Automatically highlights fake, abusive, and suspicious reviews on Zomato, Swiggy, and Google Maps.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.zomato.com/*",
+    "https://www.swiggy.com/*",
+    "https://www.google.com/maps/*",
+    "https://maps.google.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zomato.com/*",
+        "https://www.swiggy.com/*",
+        "https://www.google.com/maps/*",
+        "https://maps.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["highlight.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Trust Integrity Analyzer"
+  }
+}

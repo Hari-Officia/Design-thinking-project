@@ -1,0 +1,46 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+httpx
+
+# ML
+torch
+torchvision
+transformers
+tokenizers
+sentencepiece
+accelerate
+timm
+Pillow
+opencv-python
+numpy
+pandas
+scikit-learn
+loguru
+
+# Auth
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+
+# MongoDB
+motor
+pymongo
+
+# Email
+aiosmtplib
+
+# Scraper — real scraping
+yt-dlp
+beautifulsoup4
+requests
+aiofiles
+playwright
+
+# Image analysis
+imagehash
+exifread
+sentence-transformers

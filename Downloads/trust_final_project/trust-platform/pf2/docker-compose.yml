@@ -1,0 +1,41 @@
+version: "3.9"
+services:
+
+  mongodb:
+    image: mongo:7
+    container_name: trust_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: trust_integrity
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: trust_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    environment:
+      MONGODB_URL: mongodb://mongodb:27017
+      MONGODB_DB: trust_integrity
+      SECRET_KEY: change-me-in-production
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: trust_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  hf_cache:
